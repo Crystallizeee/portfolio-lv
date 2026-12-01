@@ -3,12 +3,12 @@
         <!-- Section Header -->
         <div class="text-center mb-16">
             <span class="terminal-text font-mono text-sm mb-4 block">
-                <span class="text-slate-500">$</span> gh contribution-graph --user={{ config('services.github.username', 'Crystallizeee') }}
+                <span class="text-zinc-500">$</span> gh contribution-graph --user={{ config('services.github.username', 'Crystallizeee') }}
             </span>
-            <h2 class="font-mono text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 class="font-headline text-3xl md:text-4xl font-bold text-white mb-4">
                 GitHub Activity
             </h2>
-            <p class="text-slate-400 max-w-2xl mx-auto">
+            <p class="text-zinc-400 max-w-2xl mx-auto">
                 My open‑source contribution footprint over the past year.
             </p>
         </div>
@@ -18,29 +18,29 @@
             <!-- Stats Row -->
             @if($stats)
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <div class="text-center p-3 rounded-xl bg-slate-800/40 border border-slate-700/30">
-                    <div class="text-2xl font-bold font-mono text-cyan-400">
+                <div class="text-center p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30">
+                    <div class="text-2xl font-bold font-mono text-[#D4AF37]">
                         {{ number_format($contributions['total']) }}
                     </div>
-                    <div class="text-xs text-slate-500 uppercase tracking-wider mt-1">Contributions</div>
+                    <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Contributions</div>
                 </div>
-                <div class="text-center p-3 rounded-xl bg-slate-800/40 border border-slate-700/30">
-                    <div class="text-2xl font-bold font-mono text-purple-400">
+                <div class="text-center p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30">
+                    <div class="text-2xl font-bold font-mono text-[#F59E0B]">
                         {{ $stats['repos'] }}
                     </div>
-                    <div class="text-xs text-slate-500 uppercase tracking-wider mt-1">Repositories</div>
+                    <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Repositories</div>
                 </div>
-                <div class="text-center p-3 rounded-xl bg-slate-800/40 border border-slate-700/30">
+                <div class="text-center p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30">
                     <div class="text-2xl font-bold font-mono text-yellow-400">
                         {{ $stats['stars'] }}
                     </div>
-                    <div class="text-xs text-slate-500 uppercase tracking-wider mt-1">Stars Earned</div>
+                    <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Stars Earned</div>
                 </div>
-                <div class="text-center p-3 rounded-xl bg-slate-800/40 border border-slate-700/30">
+                <div class="text-center p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30">
                     <div class="text-2xl font-bold font-mono text-emerald-400">
                         {{ $stats['followers'] }}
                     </div>
-                    <div class="text-xs text-slate-500 uppercase tracking-wider mt-1">Followers</div>
+                    <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Followers</div>
                 </div>
             </div>
             @endif
@@ -68,7 +68,7 @@
                             @foreach($contributions['weeks'] as $idx => $week)
                                 <div class="shrink-0 relative" style="width: 10px;">
                                     @if(isset($monthLabels[$idx]))
-                                        <span class="text-[10px] font-mono text-slate-500 absolute top-0 left-0 whitespace-nowrap">{{ $monthLabels[$idx] }}</span>
+                                        <span class="text-[10px] font-mono text-zinc-500 absolute top-0 left-0 whitespace-nowrap">{{ $monthLabels[$idx] }}</span>
                                     @endif
                                 </div>
                             @endforeach
@@ -79,13 +79,13 @@
                     <div class="flex">
                         <!-- Day of week labels -->
                         <div class="flex flex-col justify-between mr-2 py-[2px]" style="height: 90px;">
-                            <span class="text-[10px] font-mono text-slate-500 leading-none">&nbsp;</span>
-                            <span class="text-[10px] font-mono text-slate-500 leading-none">Mon</span>
-                            <span class="text-[10px] font-mono text-slate-500 leading-none">&nbsp;</span>
-                            <span class="text-[10px] font-mono text-slate-500 leading-none">Wed</span>
-                            <span class="text-[10px] font-mono text-slate-500 leading-none">&nbsp;</span>
-                            <span class="text-[10px] font-mono text-slate-500 leading-none">Fri</span>
-                            <span class="text-[10px] font-mono text-slate-500 leading-none">&nbsp;</span>
+                            <span class="text-[10px] font-mono text-zinc-500 leading-none">&nbsp;</span>
+                            <span class="text-[10px] font-mono text-zinc-500 leading-none">Mon</span>
+                            <span class="text-[10px] font-mono text-zinc-500 leading-none">&nbsp;</span>
+                            <span class="text-[10px] font-mono text-zinc-500 leading-none">Wed</span>
+                            <span class="text-[10px] font-mono text-zinc-500 leading-none">&nbsp;</span>
+                            <span class="text-[10px] font-mono text-zinc-500 leading-none">Fri</span>
+                            <span class="text-[10px] font-mono text-zinc-500 leading-none">&nbsp;</span>
                         </div>
 
                         <!-- Heatmap Grid -->
@@ -126,8 +126,8 @@
                                             title="{{ $day['date'] }}: {{ $day['contributionCount'] }} contribution{{ $day['contributionCount'] !== 1 ? 's' : '' }}"
                                         >
                                             <!-- Tooltip -->
-                                            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-slate-900 border border-slate-700 rounded text-[10px] font-mono text-slate-300 whitespace-nowrap opacity-0 group-hover/cell:opacity-100 transition-opacity pointer-events-none z-20">
-                                                <span class="text-cyan-400 font-bold">{{ $day['contributionCount'] }}</span> on {{ \Carbon\Carbon::parse($day['date'])->format('M j, Y') }}
+                                            <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-[#161616] border border-white/10 rounded text-[10px] font-mono text-zinc-300 whitespace-nowrap opacity-0 group-hover/cell:opacity-100 transition-opacity pointer-events-none z-20">
+                                                <span class="text-[#D4AF37] font-bold">{{ $day['contributionCount'] }}</span> on {{ \Carbon\Carbon::parse($day['date'])->format('M j, Y') }}
                                             </div>
                                         </div>
                                     @endforeach
@@ -140,13 +140,13 @@
                     <div class="flex items-center justify-between mt-4">
                         <a href="https://github.com/{{ config('services.github.username') }}" 
                            target="_blank"
-                           class="text-xs font-mono text-slate-500 hover:text-cyan-400 transition-colors flex items-center space-x-2">
+                           class="text-xs font-mono text-zinc-500 hover:text-[#D4AF37] transition-colors flex items-center space-x-2">
                             <i data-lucide="github" class="w-4 h-4"></i>
                             <span>{{ '@' . config('services.github.username') }}</span>
                             <i data-lucide="external-link" class="w-3 h-3"></i>
                         </a>
                         <div class="flex items-center space-x-2">
-                            <span class="text-[10px] font-mono text-slate-500">Less</span>
+                            <span class="text-[10px] font-mono text-zinc-500">Less</span>
                             <div class="flex" style="gap: 3px;">
                                 <div class="rounded-[2px] border border-[#3341554d]" style="width: 10px; height: 10px; background-color: #1e293b99;"></div>
                                 <div class="rounded-[2px] border border-[#155e7566]" style="width: 10px; height: 10px; background-color: #164e6399;"></div>
@@ -154,7 +154,7 @@
                                 <div class="rounded-[2px] border border-[#22d3ee80]" style="width: 10px; height: 10px; background-color: #06b6d4b3;"></div>
                                 <div class="rounded-[2px] border border-[#67e8f999]" style="width: 10px; height: 10px; background-color: #22d3ee;"></div>
                             </div>
-                            <span class="text-[10px] font-mono text-slate-500">More</span>
+                            <span class="text-[10px] font-mono text-zinc-500">More</span>
                         </div>
                     </div>
                 </div>
@@ -162,14 +162,14 @@
 
             <!-- Top Languages -->
             @if($stats && !empty($stats['languages']))
-            <div class="mt-8 pt-6 border-t border-slate-700/30">
-                <h3 class="text-xs font-mono text-slate-500 uppercase tracking-wider mb-4">Top Languages</h3>
+            <div class="mt-8 pt-6 border-t border-white/10/30">
+                <h3 class="text-xs font-mono text-zinc-500 uppercase tracking-wider mb-4">Top Languages</h3>
                 <div class="flex flex-wrap gap-3">
                     @foreach($stats['languages'] as $langName => $langData)
-                        <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-800/40 border border-slate-700/30">
+                        <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#1E1E1E]/40 border border-white/10/30">
                             <span class="w-2.5 h-2.5 rounded-full" style="background-color: {{ $langData['color'] }}"></span>
-                            <span class="text-sm font-mono text-slate-300">{{ $langName }}</span>
-                            <span class="text-xs font-mono text-slate-500">{{ $langData['count'] }}</span>
+                            <span class="text-sm font-mono text-zinc-300">{{ $langName }}</span>
+                            <span class="text-xs font-mono text-zinc-500">{{ $langData['count'] }}</span>
                         </div>
                     @endforeach
                 </div>
@@ -180,7 +180,7 @@
             <div class="glass-card p-12 text-center">
                 <i data-lucide="github" class="w-16 h-16 text-slate-600 mx-auto mb-4"></i>
                 <h3 class="text-xl font-semibold text-white mb-2">GitHub Not Connected</h3>
-                <p class="text-slate-400">Set GITHUB_TOKEN and GITHUB_USERNAME in your .env to display contribution graph.</p>
+                <p class="text-zinc-400">Set GITHUB_TOKEN and GITHUB_USERNAME in your .env to display contribution graph.</p>
             </div>
         @endif
     </div>

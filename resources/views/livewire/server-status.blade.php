@@ -3,12 +3,12 @@
         <!-- Section Header -->
         <div class="text-center mb-16">
             <span class="terminal-text font-mono text-sm mb-4 block">
-                <span class="text-slate-500">$</span> htop --no-color
+                <span class="text-zinc-500">$</span> htop --no-color
             </span>
-            <h2 class="font-mono text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 class="font-headline text-3xl md:text-4xl font-bold text-white mb-4">
                 Home Lab Infrastructure
             </h2>
-            <p class="text-slate-400 max-w-2xl mx-auto">
+            <p class="text-zinc-400 max-w-2xl mx-auto">
                 Live monitoring of my self-hosted infrastructure and services.
             </p>
         </div>
@@ -23,14 +23,14 @@
                     <!-- Header -->
                     <div class="relative flex items-start justify-between mb-4">
                         <div class="flex items-center space-x-3">
-                            <div class="w-12 h-12 rounded-lg bg-slate-700/50 flex items-center justify-center group-hover:bg-cyan-400/20 transition-colors">
-                                <i data-lucide="{{ $server['icon'] }}" class="w-6 h-6 text-cyan-400"></i>
+                            <div class="w-12 h-12 rounded-lg bg-slate-700/50 flex items-center justify-center group-hover:bg-[#D4AF37]/20 transition-colors">
+                                <i data-lucide="{{ $server['icon'] }}" class="w-6 h-6 text-[#D4AF37]"></i>
                             </div>
                             <div>
-                                <h3 class="font-mono text-lg font-semibold text-white group-hover:text-cyan-400 transition-colors">
+                                <h3 class="font-mono text-lg font-semibold text-white group-hover:text-[#D4AF37] transition-colors">
                                     {{ $server['name'] }}
                                 </h3>
-                                <span class="text-xs text-slate-500 font-mono">{{ $server['node'] }}</span>
+                                <span class="text-xs text-zinc-500 font-mono">{{ $server['node'] }}</span>
                             </div>
                         </div>
                         
@@ -38,19 +38,19 @@
                         <div class="flex items-center space-x-2 px-3 py-1 rounded-full
                             @if($server['color'] === 'green') bg-green-500/20 border border-green-500/30
                             @elseif($server['color'] === 'red') bg-red-500/20 border border-red-500/30
-                            @else bg-cyan-500/20 border border-cyan-500/30
+                            @else bg-[#D4AF37]/15 border border-[#D4AF37]/30
                             @endif
                         ">
                             <span class="w-2 h-2 rounded-full status-dot
                                 @if($server['color'] === 'green') bg-green-500
                                 @elseif($server['color'] === 'red') bg-red-500
-                                @else bg-cyan-500
+                                @else bg-[#D4AF37]
                                 @endif
                             "></span>
                             <span class="text-xs font-mono uppercase
                                 @if($server['color'] === 'green') text-green-400
                                 @elseif($server['color'] === 'red') text-red-400
-                                @else text-cyan-400
+                                @else text-[#D4AF37]
                                 @endif
                             ">{{ $server['status'] }}</span>
                         </div>
@@ -61,8 +61,8 @@
                         <!-- CPU -->
                         <div>
                             <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-400">CPU Usage</span>
-                                <span class="font-mono text-cyan-400">{{ $server['cpu'] }}</span>
+                                <span class="text-zinc-400">CPU Usage</span>
+                                <span class="font-mono text-[#D4AF37]">{{ $server['cpu'] }}</span>
                             </div>
                             @php $cpuValue = floatval(str_replace('%', '', $server['cpu'])); @endphp
                             <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
@@ -74,8 +74,8 @@
                         <!-- Memory -->
                         <div>
                             <div class="flex justify-between text-sm mb-1">
-                                <span class="text-slate-400">Memory</span>
-                                <span class="font-mono text-purple-400">{{ $server['memory'] }}</span>
+                                <span class="text-zinc-400">Memory</span>
+                                <span class="font-mono text-[#F59E0B]">{{ $server['memory'] }}</span>
                             </div>
                             @php $memValue = floatval(str_replace('%', '', $server['memory'])); @endphp
                             <div class="h-2 bg-slate-700/50 rounded-full overflow-hidden">
@@ -87,13 +87,13 @@
                     
                     <!-- Tech Stack like tags -->
                     <div class="relative flex flex-wrap gap-2">
-                        <span class="px-2 py-1 text-xs font-mono bg-slate-700/50 text-slate-300 rounded border border-slate-600/50">
+                        <span class="px-2 py-1 text-xs font-mono bg-slate-700/50 text-zinc-300 rounded border border-slate-600/50">
                             <i data-lucide="clock" class="w-3 h-3 inline mr-1"></i>{{ $server['uptime'] }}
                         </span>
-                        <span class="px-2 py-1 text-xs font-mono bg-slate-700/50 text-slate-300 rounded border border-slate-600/50">
+                        <span class="px-2 py-1 text-xs font-mono bg-slate-700/50 text-zinc-300 rounded border border-slate-600/50">
                             Proxmox
                         </span>
-                        <span class="px-2 py-1 text-xs font-mono bg-slate-700/50 text-slate-300 rounded border border-slate-600/50">
+                        <span class="px-2 py-1 text-xs font-mono bg-slate-700/50 text-zinc-300 rounded border border-slate-600/50">
                             Tailscale
                         </span>
                     </div>

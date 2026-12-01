@@ -1,4 +1,4 @@
-<div class="mt-16 pt-8 border-t border-slate-800">
+<div class="mt-16 pt-8 border-t border-white/[0.06]">
     <h3 class="text-2xl font-bold text-white mb-8">Komentar ({{ $comments->count() }})</h3>
 
     {{-- Admin: Pending Comments --}}
@@ -11,7 +11,7 @@
                 </h4>
                 <div class="space-y-4">
                     @foreach ($pendingComments as $pending)
-                        <div class="p-4 bg-slate-800/30 rounded-xl border border-slate-700/50">
+                        <div class="p-4 bg-[#1E1E1E]/30 rounded-xl border border-white/10/50">
                             <div class="flex items-start justify-between mb-2">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-yellow-500 to-orange-500 flex items-center justify-center text-white font-bold text-sm">
@@ -19,7 +19,7 @@
                                     </div>
                                     <div>
                                         <h5 class="text-white font-medium text-sm">{{ $pending->name }}</h5>
-                                        <div class="flex items-center space-x-2 text-xs text-slate-400 font-mono">
+                                        <div class="flex items-center space-x-2 text-xs text-zinc-400 font-mono">
                                             <span>{{ $pending->created_at->diffForHumans() }}</span>
                                             <span class="text-yellow-500">• spam: {{ $pending->spam_score }}%</span>
                                             @if ($pending->honeypot_triggered)
@@ -37,7 +37,7 @@
                                     </button>
                                 </div>
                             </div>
-                            <p class="text-slate-300 text-sm leading-relaxed">{{ $pending->content }}</p>
+                            <p class="text-zinc-300 text-sm leading-relaxed">{{ $pending->content }}</p>
                         </div>
                     @endforeach
                 </div>
@@ -46,7 +46,7 @@
     @endauth
 
     {{-- Comment Form --}}
-    <form wire:submit.prevent="addComment" class="mb-12 bg-slate-800/20 p-6 rounded-2xl border border-slate-700/50">
+    <form wire:submit.prevent="addComment" class="mb-12 bg-[#1E1E1E]/20 p-6 rounded-2xl border border-white/10/50">
         @if (session()->has('message'))
             <div class="p-4 mb-4 text-sm text-green-400 bg-green-500/10 rounded-lg border border-green-500/20" role="alert">
                 {{ session('message') }}
@@ -67,14 +67,14 @@
         @endif
 
         <div class="mb-4">
-            <label for="name" class="block mb-2 text-sm font-medium text-slate-300">Nama</label>
-            <input type="text" id="name" wire:model="name" class="bg-slate-800 border border-slate-700 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5 placeholder-slate-500" placeholder="Masukkan nama Anda" required>
+            <label for="name" class="block mb-2 text-sm font-medium text-zinc-300">Nama</label>
+            <input type="text" id="name" wire:model="name" class="bg-[#1E1E1E] border border-white/10 text-white text-sm rounded-lg focus:ring-[#D4AF37] focus:border-[#D4AF37] block w-full p-2.5 placeholder-slate-500" placeholder="Masukkan nama Anda" required>
             @error('name') <span class="text-rose-500 text-sm mt-1 block">{{ $message }}</span> @enderror
         </div>
         
         <div class="mb-4">
-            <label for="content" class="block mb-2 text-sm font-medium text-slate-300">Komentar</label>
-            <textarea id="content" wire:model="content" rows="4" class="bg-slate-800 border border-slate-700 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5 placeholder-slate-500" placeholder="Tulis komentar Anda di sini..." required></textarea>
+            <label for="content" class="block mb-2 text-sm font-medium text-zinc-300">Komentar</label>
+            <textarea id="content" wire:model="content" rows="4" class="bg-[#1E1E1E] border border-white/10 text-white text-sm rounded-lg focus:ring-[#D4AF37] focus:border-[#D4AF37] block w-full p-2.5 placeholder-slate-500" placeholder="Tulis komentar Anda di sini..." required></textarea>
             @error('content') <span class="text-rose-500 text-sm mt-1 block">{{ $message }}</span> @enderror
         </div>
 
@@ -107,15 +107,15 @@
     {{-- Approved Comments List --}}
     <div class="space-y-6">
         @forelse ($comments as $comment)
-            <div class="p-6 bg-slate-800/30 rounded-2xl border border-slate-700/50">
+            <div class="p-6 bg-[#1E1E1E]/30 rounded-2xl border border-white/10/50">
                 <div class="flex items-start justify-between mb-3">
                     <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#F59E0B] flex items-center justify-center text-white font-bold text-lg">
                             {{ strtoupper(substr($comment->name, 0, 1)) }}
                         </div>
                         <div>
                             <h4 class="text-white font-medium">{{ $comment->name }}</h4>
-                            <p class="text-xs text-slate-400 font-mono">{{ $comment->created_at->diffForHumans() }}</p>
+                            <p class="text-xs text-zinc-400 font-mono">{{ $comment->created_at->diffForHumans() }}</p>
                         </div>
                     </div>
                     @auth
@@ -124,13 +124,13 @@
                         </button>
                     @endauth
                 </div>
-                <p class="text-slate-300 leading-relaxed text-sm lg:text-base">
+                <p class="text-zinc-300 leading-relaxed text-sm lg:text-base">
                     {{ $comment->content }}
                 </p>
             </div>
         @empty
             <div class="text-center py-8">
-                <p class="text-slate-400">Belum ada komentar. Jadilah yang pertama berkomentar!</p>
+                <p class="text-zinc-400">Belum ada komentar. Jadilah yang pertama berkomentar!</p>
             </div>
         @endforelse
     </div>

@@ -3,12 +3,12 @@
         <!-- Section Header -->
         <div class="text-center mb-16">
             <span class="terminal-text font-mono text-sm mb-4 block">
-                <span class="text-slate-500">$</span> cat cybersec-training.json
+                <span class="text-zinc-500">$</span> cat cybersec-training.json
             </span>
-            <h2 class="font-mono text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 class="font-headline text-3xl md:text-4xl font-bold text-white mb-4">
                 Cybersecurity Training
             </h2>
-            <p class="text-slate-400 max-w-2xl mx-auto">
+            <p class="text-zinc-400 max-w-2xl mx-auto">
                 Continuous learning through hands-on labs, CTF challenges, and SOC simulations.
             </p>
         </div>
@@ -62,7 +62,7 @@
                                     <h3 class="font-mono text-lg font-bold text-white group-hover:transition-colors" style="--tw-text-opacity: 1;">
                                         {{ $profile->platform_name }}
                                     </h3>
-                                    <p class="text-xs font-mono text-slate-500">
+                                    <p class="text-xs font-mono text-zinc-500">
                                         {{ '@' . $profile->username }}
                                     </p>
                                 </div>
@@ -83,7 +83,7 @@
                             // Use cache-busted URL from daily sync, or append update timestamp
                             $badgeSrc = $profile->custom_stats['badge_url'] ?? ($profile->badge_image_url . '?t=' . $profile->updated_at->timestamp);
                         @endphp
-                        <div class="mb-6 rounded-xl overflow-hidden bg-slate-800/50 border border-slate-700/30 p-3">
+                        <div class="mb-6 rounded-xl overflow-hidden bg-[#1E1E1E]/50 border border-white/10/30 p-3">
                             <img 
                                 src="{{ $badgeSrc }}" 
                                 alt="TryHackMe Badge for {{ $profile->username }}"
@@ -97,50 +97,50 @@
                         {{-- Stats Grid --}}
                         <div class="grid grid-cols-2 gap-3 mb-6">
                             @if($profile->rooms_completed > 0)
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/30 text-center group/stat hover:border-slate-600/50 transition-all">
+                            <div class="p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30 text-center group/stat hover:border-slate-600/50 transition-all">
                                 <div class="text-xl font-bold font-mono transition-colors"
                                      style="color: {{ $platformColor }};">
                                     {{ number_format($profile->rooms_completed) }}
                                 </div>
-                                <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-1 font-mono">
+                                <div class="text-[10px] text-zinc-500 uppercase tracking-wider mt-1 font-mono">
                                     {{ $isTHM ? 'Rooms' : 'Labs' }}
                                 </div>
                             </div>
                             @endif
 
                             @if($profile->badges_count > 0)
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/30 text-center group/stat hover:border-slate-600/50 transition-all">
+                            <div class="p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30 text-center group/stat hover:border-slate-600/50 transition-all">
                                 <div class="text-xl font-bold font-mono text-yellow-400">
                                     {{ number_format($profile->badges_count) }}
                                 </div>
-                                <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-1 font-mono">Badges</div>
+                                <div class="text-[10px] text-zinc-500 uppercase tracking-wider mt-1 font-mono">Badges</div>
                             </div>
                             @endif
 
                             @if($profile->points > 0)
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/30 text-center group/stat hover:border-slate-600/50 transition-all">
-                                <div class="text-xl font-bold font-mono text-purple-400">
+                            <div class="p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30 text-center group/stat hover:border-slate-600/50 transition-all">
+                                <div class="text-xl font-bold font-mono text-[#F59E0B]">
                                     {{ number_format($profile->points) }}
                                 </div>
-                                <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-1 font-mono">Points</div>
+                                <div class="text-[10px] text-zinc-500 uppercase tracking-wider mt-1 font-mono">Points</div>
                             </div>
                             @endif
 
                             @if($profile->streak > 0)
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/30 text-center group/stat hover:border-slate-600/50 transition-all">
+                            <div class="p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30 text-center group/stat hover:border-slate-600/50 transition-all">
                                 <div class="text-xl font-bold font-mono text-orange-400">
                                     🔥 {{ $profile->streak }}
                                 </div>
-                                <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-1 font-mono">Streak</div>
+                                <div class="text-[10px] text-zinc-500 uppercase tracking-wider mt-1 font-mono">Streak</div>
                             </div>
                             @endif
 
                             @if($profile->top_percent)
-                            <div class="p-3 rounded-xl bg-slate-800/40 border border-slate-700/30 text-center group/stat hover:border-slate-600/50 transition-all col-span-2">
+                            <div class="p-3 rounded-xl bg-[#1E1E1E]/40 border border-white/10/30 text-center group/stat hover:border-slate-600/50 transition-all col-span-2">
                                 <div class="text-xl font-bold font-mono text-emerald-400">
                                     Top {{ $profile->top_percent }}
                                 </div>
-                                <div class="text-[10px] text-slate-500 uppercase tracking-wider mt-1 font-mono">Global Ranking</div>
+                                <div class="text-[10px] text-zinc-500 uppercase tracking-wider mt-1 font-mono">Global Ranking</div>
                             </div>
                             @endif
                         </div>
@@ -164,7 +164,7 @@
         <div class="glass-card p-12 text-center max-w-lg mx-auto">
             <i data-lucide="shield" class="w-16 h-16 text-slate-600 mx-auto mb-4"></i>
             <h3 class="text-xl font-semibold text-white mb-2">No Training Profiles</h3>
-            <p class="text-slate-400">Cybersecurity training platform profiles will appear here when added.</p>
+            <p class="text-zinc-400">Cybersecurity training platform profiles will appear here when added.</p>
         </div>
         @endif
     </div>
