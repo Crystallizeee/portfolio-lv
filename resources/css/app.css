@@ -1,8 +1,8 @@
-@import 'tailwindcss';
-@plugin '@tailwindcss/typography';
-
 /* Google Fonts: Hanken Grotesk (Headline), Inter (Body), JetBrains Mono (Label) */
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

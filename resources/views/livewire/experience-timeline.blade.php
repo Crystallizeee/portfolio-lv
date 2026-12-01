@@ -16,7 +16,7 @@
         <!-- Timeline -->
         <div class="relative">
             <!-- Vertical Line -->
-            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500 via-cyan-500/50 to-transparent"></div>
+            <div class="absolute left-0 md:left-1/2 transform md:-translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#D4AF37] via-[#D4AF37]/50 to-transparent"></div>
             
             @foreach($experiences as $index => $experience)
                 <div class="relative mb-12 last:mb-0">
